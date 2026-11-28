@@ -123,7 +123,11 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
         }
         return;
       }
-      final Position pos = await Geolocator.getCurrentPosition();
+      final Position pos = await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.high,
+        ),
+      ).timeout(const Duration(seconds: 15));
       final String? place = await reverseGeocode(pos.latitude, pos.longitude);
       final String text = place == null
           ? 'Lokasi: ${pos.latitude.toStringAsFixed(5)}, ${pos.longitude.toStringAsFixed(5)}'
@@ -168,6 +172,7 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
   }
 
   void _openShareSheet() {
+    if (!mounted) return;
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: AppColors.bgSurface,
