@@ -169,34 +169,36 @@ class DetailReportScreen extends StatelessWidget {
                       height: 160,
                     ),
                   ],
-                  const SizedBox(height: AppSpacing.s16),
-                  Container(
-                    padding: const EdgeInsets.all(AppSpacing.s14),
-                    decoration: BoxDecoration(
-                      color: AppColors.bgAccentSoft,
-                      borderRadius: AppRadius.lgAll,
-                    ),
-                    child: Row(
-                      children: [
-                        const Icon(
-                          Icons.info_outline_rounded,
-                          size: 18,
-                          color: AppColors.textBrand,
-                        ),
-                        const SizedBox(width: AppSpacing.s10),
-                        Expanded(
-                          child: Text(
-                            'Penemu membuat pertanyaan rahasia. Jawab dengan benar '
-                            'untuk membuka chat. Maksimal 3 kali percobaan.',
-                            style: AppTextStyles.bodyS12.copyWith(
-                              color: AppColors.textPrimary,
-                              height: 1.5,
+                  if (!item.isLost) ...[
+                    const SizedBox(height: AppSpacing.s16),
+                    Container(
+                      padding: const EdgeInsets.all(AppSpacing.s14),
+                      decoration: BoxDecoration(
+                        color: AppColors.bgAccentSoft,
+                        borderRadius: AppRadius.lgAll,
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(
+                            Icons.info_outline_rounded,
+                            size: 18,
+                            color: AppColors.textBrand,
+                          ),
+                          const SizedBox(width: AppSpacing.s10),
+                          Expanded(
+                            child: Text(
+                              'Penemu membuat pertanyaan rahasia. Jawab dengan benar '
+                              'untuk membuka chat. Maksimal 3 kali percobaan.',
+                              style: AppTextStyles.bodyS12.copyWith(
+                                color: AppColors.textPrimary,
+                                height: 1.5,
+                              ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
+                  ],
                 ],
               ),
             ),

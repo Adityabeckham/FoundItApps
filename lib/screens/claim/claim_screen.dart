@@ -269,6 +269,31 @@ class _ClaimScreenState extends State<ClaimScreen> {
     );
   }
 
+  Widget _claimImage(String src) {
+    final bool isNetwork =
+        src.startsWith('http://') || src.startsWith('https://');
+    if (isNetwork) {
+      return Image.network(
+        src,
+        fit: BoxFit.cover,
+        loadingBuilder: (context, child, progress) {
+          if (progress == null) return child;
+          return const Center(child: CircularProgressIndicator(strokeWidth: 2));
+        },
+        errorBuilder: (context, error, stack) => const Center(
+          child: Icon(Icons.broken_image_rounded, size: 40, color: AppColors.textMuted),
+        ),
+      );
+    }
+    return Image.asset(
+      src,
+      fit: BoxFit.cover,
+      errorBuilder: (context, error, stack) => const Center(
+        child: Icon(Icons.broken_image_rounded, size: 40, color: AppColors.textMuted),
+      ),
+    );
+  }
+
   Widget _buildSummary() {
     return Container(
       padding: const EdgeInsets.all(AppSpacing.s16),
@@ -280,6 +305,16 @@ class _ClaimScreenState extends State<ClaimScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          ClipRRect(
+            borderRadius: AppRadius.lgAll,
+            child: Container(
+              height: 160,
+              width: double.infinity,
+              color: widget.item.thumbBackground,
+              child: _claimImage(widget.item.imageAsset),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.s12),
           Text(widget.item.title, style: AppTextStyles.titleL16),
           const SizedBox(height: AppSpacing.s6),
           Row(

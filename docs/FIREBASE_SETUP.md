@@ -26,7 +26,7 @@ diunggah ke Cloudinary, lalu URL-nya disimpan di Firestore.
   (`lib/services/image_upload_service.dart`).
   ```
 - [x] Rules Firestore belum di-deploy ke project.
-- [x] Provider **Google** aktif (Email/Password tidak digunakan).
+- [x] Provider **Google** aktif.
 
 ## 1. Authentication
 
