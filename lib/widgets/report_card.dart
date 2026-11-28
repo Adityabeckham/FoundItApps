@@ -28,14 +28,11 @@ class ReportCard extends StatelessWidget {
           children: [
             ClipRRect(
               borderRadius: AppRadius.lgAll,
-              child: Container(
+                child: Container(
                 width: 72,
                 height: 72,
                 color: report.thumbBackground,
-                child: Image.asset(
-                  report.imageAsset,
-                  fit: BoxFit.cover,
-                ),
+                child: _reportImage(report.imageAsset),
               ),
             ),
             const SizedBox(width: AppSpacing.s12),
@@ -89,6 +86,45 @@ class ReportCard extends StatelessWidget {
               color: AppColors.iconMuted,
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget _reportImage(String src) {
+    final bool isNetwork =
+        src.startsWith('http://') || src.startsWith('https://');
+    if (isNetwork) {
+      return Image.network(
+        src,
+        fit: BoxFit.cover,
+        loadingBuilder: (context, child, progress) {
+          if (progress == null) return child;
+          return const Center(
+            child: SizedBox(
+              width: 18,
+              height: 18,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            ),
+          );
+        },
+        errorBuilder: (context, error, stack) => const Center(
+          child: Icon(
+            Icons.broken_image_rounded,
+            size: 24,
+            color: AppColors.textMuted,
+          ),
+        ),
+      );
+    }
+    return Image.asset(
+      src,
+      fit: BoxFit.cover,
+      errorBuilder: (context, error, stack) => const Center(
+        child: Icon(
+          Icons.broken_image_rounded,
+          size: 24,
+          color: AppColors.textMuted,
         ),
       ),
     );
