@@ -12,22 +12,22 @@ FoundIt membantu masyarakat menemukan kembali barang yang hilang secara aman, ce
 
 ## Fitur
 
-### MVP UTS (12 fitur)
+### MVP UTS (11 fitur)
 
-| No  | Fitur              | Deskripsi                                                                                                                      |
-| :-- | :----------------- | :----------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Login Google       | Autentikasi Firebase Authentication (Google Auth)                                                                              |
-| 2   | Dashboard Katalog  | Katalog visual laporan barang hilang & ditemukan, dengan halaman detail                                                        |
-| 3   | Form Laporan       | Formulir lost/found: nama, kategori, ciri khusus, foto, lokasi, imbalan                                                        |
-| 4   | Pencarian & Filter | Pencarian kata kunci + filter kategori/status                                                                                  |
-| 5   | Filter & Pencarian | Layar filter lengkap: lokasi, kata kunci, kategori, status, radius slider 1-10 km, urutkan, Reset/Terapkan                     |
-| 6   | Peta Radius (OSM)  | Peta interaktif OpenStreetMap dengan pin bernomor, radius slider, daftar laporan terdekat                                      |
-| 7   | Klaim & Status     | Klaim dengan pertanyaan rahasia (maks. 3x) untuk Found; "Hubungi Pelapor" untuk Lost; status Open/Resolved; bukti serah terima |
-| 8   | In-App Chat        | Obrolan real-time privat (Firestore) setelah klaim disetujui; share lokasi & foto                                              |
-| 9   | Notifikasi Lokal   | Notifikasi barang temuan cocok / klaim masuk (flutter_local_notifications)                                                     |
-| 10  | Profil Dasar       | Edit nama/foto, statistik (Laporan/Selesai/Klaim), Laporan Saya, pengaturan, logout                                            |
-| 11  | Semua Laporan      | Layar daftar semua laporan dengan search & filter                                                                              |
-| 12  | Laporan Saya       | Layar daftar laporan milik pengguna (tab Semua/Hilang/Ditemukan)                                                               |
+| No | Fitur | Deskripsi |
+| :-- | :---- | :-------- |
+| 1 | Login Google | Autentikasi Firebase Authentication (Google Auth) |
+| 2 | Dashboard Katalog | Katalog visual laporan barang hilang & ditemukan, dengan halaman detail |
+| 3 | Form Laporan | Formulir lost/found: nama, kategori, ciri khusus, foto, lokasi, imbalan |
+| 4 | Pencarian & Filter | Pencarian kata kunci + filter kategori/status |
+| 5 | Filter & Pencarian | Layar filter lengkap: lokasi, kata kunci, kategori, status, radius slider 1-10 km, urutkan, Reset/Terapkan |
+| 6 | Peta Radius (OSM) | Peta interaktif OpenStreetMap dengan pin bernomor, radius slider, daftar laporan terdekat |
+| 7 | Klaim & Status | Klaim dengan pertanyaan rahasia (maks. 3x) untuk Found; "Hubungi Pelapor" untuk Lost; status Open/Resolved; bukti serah terima |
+| 8 | In-App Chat | Obrolan real-time privat (Firestore) setelah klaim disetujui; share lokasi & foto |
+| 9 | Notifikasi Lokal | Notifikasi barang temuan cocok / klaim masuk (flutter_local_notifications) |
+| 10 | Profil Dasar | Edit nama/foto, statistik (Laporan/Selesai/Klaim), Laporan Saya, pengaturan, logout |
+| 11 | Laporan Saya & Semua Laporan | Daftar laporan milik pengguna dan seluruh laporan dengan pencarian serta filter status. |
+
 
 ### UI tambahan (diintegrasikan ke MVP)
 
