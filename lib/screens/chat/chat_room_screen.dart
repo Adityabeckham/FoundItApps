@@ -1,8 +1,10 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'package:foundit/models/item_report.dart';
 import 'package:foundit/services/chat_service.dart';
@@ -129,9 +131,11 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
         ),
       ).timeout(const Duration(seconds: 15));
       final String? place = await reverseGeocode(pos.latitude, pos.longitude);
+      final String mapsUrl =
+          'https://www.google.com/maps?q=${pos.latitude},${pos.longitude}';
       final String text = place == null
-          ? 'Lokasi: ${pos.latitude.toStringAsFixed(5)}, ${pos.longitude.toStringAsFixed(5)}'
-          : 'Lokasi: $place';
+          ? 'Lokasi: ${pos.latitude.toStringAsFixed(5)}, ${pos.longitude.toStringAsFixed(5)}\n$mapsUrl'
+          : 'Lokasi: $place\n$mapsUrl';
       await ChatService.sendMessage(
         chatId: _chatId,
         senderUid: _uid,
@@ -319,6 +323,49 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
     );
   }
 
+  Widget _buildMessageText(ChatMessage message, bool mine) {
+    final String text = message.text;
+    final RegExp urlRegex = RegExp(r'https?://[^\s]+');
+    final Iterable<RegExpMatch> matches = urlRegex.allMatches(text);
+    final Color baseColor = mine ? Colors.white : AppColors.textPrimary;
+    final TextStyle baseStyle = AppTextStyles.bodyM13.copyWith(
+      color: baseColor,
+      height: 1.4,
+    );
+    if (matches.isEmpty) {
+      return Text(text, style: baseStyle);
+    }
+    final List<InlineSpan> spans = <InlineSpan>[];
+    int lastEnd = 0;
+    for (final RegExpMatch m in matches) {
+      if (m.start > lastEnd) {
+        spans.add(TextSpan(text: text.substring(lastEnd, m.start)));
+      }
+      final String url = m.group(0)!;
+      spans.add(
+        TextSpan(
+          text: url,
+          style: baseStyle.copyWith(
+            decoration: TextDecoration.underline,
+            color: mine ? AppColors.textOnBrandSoft : AppColors.primary,
+          ),
+          recognizer: TapGestureRecognizer()
+            ..onTap = () async {
+              final Uri uri = Uri.parse(url);
+              if (await canLaunchUrl(uri)) {
+                await launchUrl(uri, mode: LaunchMode.externalApplication);
+              }
+            },
+        ),
+      );
+      lastEnd = m.end;
+    }
+    if (lastEnd < text.length) {
+      spans.add(TextSpan(text: text.substring(lastEnd)));
+    }
+    return Text.rich(TextSpan(children: spans, style: baseStyle));
+  }
+
   Widget _bubble(ChatMessage message) {
     final bool mine = message.senderUid == _uid;
     final String time = message.createdAt == null
@@ -373,14 +420,7 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
               ),
               if (message.text.isNotEmpty) const SizedBox(height: 4),
             ],
-            if (message.text.isNotEmpty)
-              Text(
-                message.text,
-                style: AppTextStyles.bodyM13.copyWith(
-                  color: mine ? Colors.white : AppColors.textPrimary,
-                  height: 1.4,
-                ),
-              ),
+            if (message.text.isNotEmpty) _buildMessageText(message, mine),
             const SizedBox(height: 2),
             Text(
               time,

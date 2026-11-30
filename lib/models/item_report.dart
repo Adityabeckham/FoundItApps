@@ -55,6 +55,24 @@ class ItemReport {
   final String? reward;
   final DateTime? createdAt;
   final String? createdBy;
+
+  /// Waktu laporan untuk ditampilkan: real-time berdasarkan createdAt,
+  /// fallback ke timeAgo untuk data seed (createdAt null).
+  String get displayTime {
+    final DateTime? created = createdAt;
+    if (created == null) return timeAgo;
+    final Duration diff = DateTime.now().difference(created.toLocal());
+    if (diff.inSeconds < 60) return 'Baru saja';
+    if (diff.inMinutes < 60) return '${diff.inMinutes} menit lalu';
+    if (diff.inHours < 24) return '${diff.inHours} jam lalu';
+    if (diff.inDays < 7) return '${diff.inDays} hari lalu';
+    const List<String> months = <String>[
+      'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
+      'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des',
+    ];
+    final DateTime d = created.toLocal();
+    return '${d.day} ${months[d.month - 1]} ${d.year}';
+  }
 }
 
 /// Data pengguna terautentikasi.

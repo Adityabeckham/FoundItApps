@@ -45,7 +45,7 @@ class ReportCard extends StatelessWidget {
                       StatusBadge(isLost: report.isLost),
                       const SizedBox(width: AppSpacing.s8),
                       Text(
-                        report.timeAgo,
+                        report.displayTime,
                         style: AppTextStyles.caption10,
                       ),
                     ],

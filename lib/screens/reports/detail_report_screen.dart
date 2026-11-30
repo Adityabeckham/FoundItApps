@@ -129,7 +129,7 @@ class DetailReportScreen extends StatelessWidget {
                   const SizedBox(height: AppSpacing.s12),
                   _infoRow(Icons.location_on_outlined, item.location),
                   const SizedBox(height: AppSpacing.s8),
-                  _infoRow(Icons.access_time_rounded, item.timeAgo),
+                  _infoRow(Icons.access_time_rounded, item.displayTime),
                   if (item.reward != null) ...[
                     const SizedBox(height: AppSpacing.s8),
                     _infoRow(Icons.card_giftcard_rounded, item.reward!),

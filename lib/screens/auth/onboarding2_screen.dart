@@ -49,6 +49,11 @@ class Onboarding2Screen extends StatelessWidget {
               width: 32,
               height: 32,
               fit: BoxFit.cover,
+              errorBuilder: (context, error, stack) => const Icon(
+                Icons.image_not_supported_rounded,
+                size: 32,
+                color: AppColors.textMuted,
+              ),
             ),
           ),
           const SizedBox(width: 10),
@@ -124,6 +129,13 @@ class Onboarding2Screen extends StatelessWidget {
             child: Image.asset(
               'assets/images/onboarding-2.png',
               fit: BoxFit.contain,
+              errorBuilder: (context, error, stack) => const Center(
+                child: Icon(
+                  Icons.image_not_supported_rounded,
+                  size: 48,
+                  color: AppColors.textMuted,
+                ),
+              ),
             ),
           ),
         ],
