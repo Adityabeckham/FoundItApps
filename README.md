@@ -14,20 +14,20 @@ FoundIt membantu masyarakat menemukan kembali barang yang hilang secara aman, ce
 
 ### MVP UTS (12 fitur)
 
-| No | Fitur | Deskripsi |
-| :-- | :---- | :-------- |
-| 1 | Login Google | Autentikasi Firebase Authentication (Google Auth) |
-| 2 | Dashboard Katalog | Katalog visual laporan barang hilang & ditemukan, dengan halaman detail |
-| 3 | Form Laporan | Formulir lost/found: nama, kategori, ciri khusus, foto, lokasi, imbalan |
-| 4 | Pencarian & Filter | Pencarian kata kunci + filter kategori/status |
-| 5 | Filter & Pencarian | Layar filter lengkap: lokasi, kata kunci, kategori, status, radius slider 1-10 km, urutkan, Reset/Terapkan |
-| 6 | Peta Radius (OSM) | Peta interaktif OpenStreetMap dengan pin bernomor, radius slider, daftar laporan terdekat |
-| 7 | Klaim & Status | Klaim dengan pertanyaan rahasia (maks. 3x) untuk Found; "Hubungi Pelapor" untuk Lost; status Open/Resolved; bukti serah terima |
-| 8 | In-App Chat | Obrolan real-time privat (Firestore) setelah klaim disetujui; share lokasi & foto |
-| 9 | Notifikasi Lokal | Notifikasi barang temuan cocok / klaim masuk (flutter_local_notifications) |
-| 10 | Profil Dasar | Edit nama/foto, statistik (Laporan/Selesai/Klaim), Laporan Saya, pengaturan, logout |
-| 11 | Semua Laporan | Layar daftar semua laporan dengan search & filter |
-| 12 | Laporan Saya | Layar daftar laporan milik pengguna (tab Semua/Hilang/Ditemukan) |
+| No  | Fitur              | Deskripsi                                                                                                                      |
+| :-- | :----------------- | :----------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Login Google       | Autentikasi Firebase Authentication (Google Auth)                                                                              |
+| 2   | Dashboard Katalog  | Katalog visual laporan barang hilang & ditemukan, dengan halaman detail                                                        |
+| 3   | Form Laporan       | Formulir lost/found: nama, kategori, ciri khusus, foto, lokasi, imbalan                                                        |
+| 4   | Pencarian & Filter | Pencarian kata kunci + filter kategori/status                                                                                  |
+| 5   | Filter & Pencarian | Layar filter lengkap: lokasi, kata kunci, kategori, status, radius slider 1-10 km, urutkan, Reset/Terapkan                     |
+| 6   | Peta Radius (OSM)  | Peta interaktif OpenStreetMap dengan pin bernomor, radius slider, daftar laporan terdekat                                      |
+| 7   | Klaim & Status     | Klaim dengan pertanyaan rahasia (maks. 3x) untuk Found; "Hubungi Pelapor" untuk Lost; status Open/Resolved; bukti serah terima |
+| 8   | In-App Chat        | Obrolan real-time privat (Firestore) setelah klaim disetujui; share lokasi & foto                                              |
+| 9   | Notifikasi Lokal   | Notifikasi barang temuan cocok / klaim masuk (flutter_local_notifications)                                                     |
+| 10  | Profil Dasar       | Edit nama/foto, statistik (Laporan/Selesai/Klaim), Laporan Saya, pengaturan, logout                                            |
+| 11  | Semua Laporan      | Layar daftar semua laporan dengan search & filter                                                                              |
+| 12  | Laporan Saya       | Layar daftar laporan milik pengguna (tab Semua/Hilang/Ditemukan)                                                               |
 
 ### UI tambahan (diintegrasikan ke MVP)
 
@@ -38,34 +38,34 @@ FoundIt membantu masyarakat menemukan kembali barang yang hilang secara aman, ce
 
 ## Screenshot
 
-| Onboarding 1 | Onboarding 2 | Login |
-| :---: | :---: | :---: |
+|                     Onboarding 1                      |                     Onboarding 2                      |                     Login                      |
+| :---------------------------------------------------: | :---------------------------------------------------: | :--------------------------------------------: |
 | ![Onboarding 1](docs/screenshots/ss-onboarding-1.png) | ![Onboarding 2](docs/screenshots/ss-onboarding-2.png) | ![Login](docs/screenshots/01-login-google.png) |
 
-| Form Laporan | Peta Radius | Filter & Pencarian |
-| :---: | :---: | :---: |
-| ![Form](docs/screenshots/ss-form-laporan.png) | ![Peta](docs/screenshots/ss-peta-radius-aroundme.png) | ![Filter](docs/screenshots/ss-filter-pencarian.png) |
+|                      Halaman Utama                      |                     Form Laporan                      |                         Peta Radius                          |
+| :-----------------------------------------------------: | :---------------------------------------------------: | :----------------------------------------------------------: |
+| ![Halaman Utama](docs/screenshots/ss-halaman-utama.png) | ![Form Laporan](docs/screenshots/ss-form-laporan.png) | ![Peta Radius](docs/screenshots/ss-peta-radius-aroundme.png) |
 
-| Detail Laporan | Klaim Barang | Notifikasi |
-| :---: | :---: | :---: |
-| ![Detail](docs/screenshots/ss-detail-laporan.png) | ![Klaim](docs/screenshots/ss-klaim-barang.png) | ![Notif](docs/screenshots/ss-notifikasi.png) |
+|                       Filter & Pencarian                        |                      Detail Laporan                       |                     Klaim Barang                      |
+| :-------------------------------------------------------------: | :-------------------------------------------------------: | :---------------------------------------------------: |
+| ![Filter & Pencarian](docs/screenshots/ss-filter-pencarian.png) | ![Detail Laporan](docs/screenshots/ss-detail-laporan.png) | ![Klaim Barang](docs/screenshots/ss-klaim-barang.png) |
 
-| Profil|
-| :---: | 
-| ![Profil](docs/screenshots/ss-profile.png) |
+|                    Notifikasi                     |                   Profil                   |     
+| :-----------------------------------------------: | :----------------------------------------: | 
+| ![Notifikasi](docs/screenshots/ss-notifikasi.png) | ![Profil](docs/screenshots/ss-profile.png) |     
 
 ## Tech Stack
 
-| Komponen | Teknologi |
-| :---- | :---- |
-| Frontend | Flutter (Dart) |
-| State Management | Provider |
-| Autentikasi | Firebase Authentication (Google Auth) |
-| Database & Chat | Cloud Firestore (real-time via snapshots) |
-| Media Storage | Cloudinary (unsigned upload, tanpa Blaze) |
-| Peta & Geolokasi | OpenStreetMap (flutter_map, geolocator) |
-| Notifikasi | flutter_local_notifications (lokal) |
-| Internasionalisasi | flutter_localizations (locale id-ID) |
+| Komponen           | Teknologi                                 |
+| :----------------- | :---------------------------------------- |
+| Frontend           | Flutter (Dart)                            |
+| State Management   | Provider                                  |
+| Autentikasi        | Firebase Authentication (Google Auth)     |
+| Database & Chat    | Cloud Firestore (real-time via snapshots) |
+| Media Storage      | Cloudinary (unsigned upload, tanpa Blaze) |
+| Peta & Geolokasi   | OpenStreetMap (flutter_map, geolocator)   |
+| Notifikasi         | flutter_local_notifications (lokal)       |
+| Internasionalisasi | flutter_localizations (locale id-ID)      |
 
 ## Struktur Proyek
 
@@ -93,6 +93,7 @@ lib/
 ## Cara Menjalankan
 
 ### Prasyarat
+
 - Flutter SDK ^3.13.2
 - Android SDK (untuk build APK)
 - Akun Firebase (project `foundit-apps`) — lihat `docs/FIREBASE_SETUP.md`
@@ -110,25 +111,24 @@ Untuk Android, sambungkan perangkat lalu jalankan `flutter run`.
 
 ## Dokumentasi
 
-| File | Keterangan |
-| :---- | :---- |
-| `docs/FoundIt-Project.md` | Ringkasan proyek, masalah, fitur, arsitektur, biaya |
-| `docs/FIRESTORE_SCHEMA.md` | Skema koleksi Firestore |
-| `docs/FIREBASE_SETUP.md` | Checklist setup Firebase & Cloudinary + rules production |
-| `docs/BLACKBOX_TESTING.md` | Tabel pengujian Blackbox (29 skenario) |
-| `docs/PETA_DOKUMENT.md` | Indeks dokumen + struktur kode |
-| `docs/SlicingUi.md` | Referensi slicing UI dari Figma |
-| `docs/TEMA-DESIGN.md` | Catatan tema & design system |
-| `docs/screenshots/` | Bukti screenshot pengujian |
-| `docs/UTS TIF Ganjil 2026-2027 TIF RP 24B CID.md` | Ketentuan UTS |
-| `firestore.rules` | Rules Firestore (production) |
-| `storage.rules` | Rules Storage (opsional, tidak dipakai) |
+| File                                              | Keterangan                                               |
+| :------------------------------------------------ | :------------------------------------------------------- |
+| `docs/FoundIt-Project.md`                         | Ringkasan proyek, masalah, fitur, arsitektur, biaya      |
+| `docs/FIRESTORE_SCHEMA.md`                        | Skema koleksi Firestore                                  |
+| `docs/FIREBASE_SETUP.md`                          | Checklist setup Firebase & Cloudinary + rules production |
+| `docs/BLACKBOX_TESTING.md`                        | Tabel pengujian Blackbox (29 skenario)                   |
+| `docs/PETA_DOKUMENT.md`                           | Indeks dokumen + struktur kode                           |
+| `docs/TEMA-DESIGN.md`                             | Catatan tema & design system                             |
+| `docs/screenshots/`                               | Bukti screenshot pengujian                               |
+| `docs/UTS TIF Ganjil 2026-2027 TIF RP 24B CID.md` | Ketentuan UTS                                            |
+| `firestore.rules`                                 | Rules Firestore (production)                             |
+| `storage.rules`                                   | Rules Storage (opsional, tidak dipakai)                  |
 
 ## Anggota Kelompok
 
-| Nama | NIM | Kelas | Peran |
-|------|-----|-------|-------|
-| Aditya Beckham | 24552011066 | TIF RP 24 B CID | Developer |
+| Nama            | NIM         | Kelas           | Peran     |
+| --------------- | ----------- | --------------- | --------- |
+| Aditya Beckham  | 24552011066 | TIF RP 24 B CID | Developer |
 | Alpin Aminulloh | 24552011368 | TIF RP 24 B CID | Developer |
 
 ## Dosen Pengampu
