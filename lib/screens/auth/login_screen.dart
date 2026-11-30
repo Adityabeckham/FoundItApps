@@ -128,10 +128,20 @@ class LoginScreen extends StatelessWidget {
                 ),
               ],
             ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(20),
-              child: Image.asset('assets/images/icon-apps.png', fit: BoxFit.cover),
-            ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(20),
+                child: Image.asset(
+                  'assets/images/icon-apps.png',
+                  fit: BoxFit.cover,
+                  errorBuilder: (context, error, stack) => const Center(
+                    child: Icon(
+                      Icons.image_not_supported_rounded,
+                      size: 48,
+                      color: AppColors.textMuted,
+                    ),
+                  ),
+                ),
+              ),
           ),
         ],
       ),
