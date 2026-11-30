@@ -214,18 +214,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                   ),
                   const SizedBox(height: AppSpacing.s12),
-                  SizedBox(
-                    height: 36,
-                    child: OutlinedButton.icon(
-                      onPressed: () => _nameFocus.requestFocus(),
-                      icon: const Icon(Icons.edit_rounded, size: 16),
-                      label: const Text('Edit Profil'),
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: AppColors.primary,
-                        side: const BorderSide(color: AppColors.borderBrand),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: AppRadius.fullAll,
-                        ),
+                  OutlinedButton.icon(
+                    onPressed: () => _nameFocus.requestFocus(),
+                    icon: const Icon(Icons.edit_rounded, size: 16),
+                    label: const Text('Edit Profil'),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: AppColors.primary,
+                      side: const BorderSide(color: AppColors.borderBrand),
+                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                      minimumSize: const Size(0, 40),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: AppRadius.fullAll,
                       ),
                     ),
                   ),

@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
@@ -132,7 +133,7 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
       ).timeout(const Duration(seconds: 15));
       final String? place = await reverseGeocode(pos.latitude, pos.longitude);
       final String mapsUrl =
-          'https://www.google.com/maps?q=${pos.latitude},${pos.longitude}';
+          'https://www.openstreetmap.org/?mlat=${pos.latitude}&mlon=${pos.longitude}#map=16/${pos.latitude}/${pos.longitude}';
       final String text = place == null
           ? 'Lokasi: ${pos.latitude.toStringAsFixed(5)}, ${pos.longitude.toStringAsFixed(5)}\n$mapsUrl'
           : 'Lokasi: $place\n$mapsUrl';
@@ -352,8 +353,18 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
           recognizer: TapGestureRecognizer()
             ..onTap = () async {
               final Uri uri = Uri.parse(url);
-              if (await canLaunchUrl(uri)) {
-                await launchUrl(uri, mode: LaunchMode.externalApplication);
+              try {
+                if (await canLaunchUrl(uri)) {
+                  await launchUrl(uri, mode: LaunchMode.externalApplication);
+                  return;
+                }
+              } catch (_) {}
+              // Fallback: salin link ke clipboard
+              await Clipboard.setData(ClipboardData(text: url));
+              if (mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Link lokasi disalin ke clipboard.')),
+                );
               }
             },
         ),
