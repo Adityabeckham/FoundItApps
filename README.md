@@ -50,9 +50,9 @@ FoundIt membantu masyarakat menemukan kembali barang yang hilang secara aman, ce
 | :---: | :---: | :---: |
 | ![Detail](docs/screenshots/ss-detail-laporan.png) | ![Klaim](docs/screenshots/ss-klaim-barang.png) | ![Notif](docs/screenshots/ss-notifikasi.png) |
 
-| Profil | Semua Laporan | Laporan Saya |
-| :---: | :---: | :---: |
-| ![Profil](docs/screenshots/ss-profile.png) | — | — |
+| Profil|
+| :---: | 
+| ![Profil](docs/screenshots/ss-profile.png) |
 
 ## Tech Stack
 
@@ -129,7 +129,7 @@ Untuk Android, sambungkan perangkat lalu jalankan `flutter run`.
 | Nama | NIM | Kelas | Peran |
 |------|-----|-------|-------|
 | Aditya Beckham | 24552011066 | TIF RP 24 B CID | Developer |
-| Alpin Aminulloh | 2455 | TIF RP 24 B CID | Developer |
+| Alpin Aminulloh | 24552011368 | TIF RP 24 B CID | Developer |
 
 ## Dosen Pengampu
 
