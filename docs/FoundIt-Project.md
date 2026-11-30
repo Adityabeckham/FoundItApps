@@ -48,7 +48,7 @@ Kehilangan barang pribadi merupakan insiden umum di ruang publik seperti kampus,
 
 ## **3.2. Target Pengguna & Peluang Pasar**
 
-- **Utama (Primary):** Masyarakat umum usia produktif (17ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“45+ tahun), mulai dari mahasiswa, komuter/pengguna transportasi umum, pekerja kantoran, hingga pengunjung fasilitas umum.
+- **Utama (Primary):** Masyarakat umum usia produktif (17ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ45+ tahun), mulai dari mahasiswa, komuter/pengguna transportasi umum, pekerja kantoran, hingga pengunjung fasilitas umum.
 
 - **Sekunder (Secondary):** Pengelola fasilitas publik (staf keamanan mall, pengelola stasiun, kafe, atau event organizer) yang sering menerima dan mengelola penyerahan barang hilang.
 
@@ -118,7 +118,7 @@ _Catatan: penyamaran data barang sensitif, fitur Report/Block User, dan pemberia
 
 ## **6.1. Cakupan Fitur: MVP UTS vs Pengembangan Lanjutan**
 
-Agar proyek selesai dalam tenggat 2 minggu dengan anggaran 100% Free (\$0 Cost), fitur dibagi menjadi dua fase. Cakupan UTS ditetapkan sebanyak **9 fitur**.
+Agar proyek selesai dalam tenggat 2 minggu dengan anggaran 100% Free (\$0 Cost), fitur dibagi menjadi dua fase. Cakupan UTS ditetapkan sebanyak **12 fitur** (9 MVP + 3 tambahan yang diintegrasikan ke MVP).
 
 **A. Fitur yang Dikerjakan pada UTS (MVP)**
 
@@ -127,14 +127,15 @@ Agar proyek selesai dalam tenggat 2 minggu dengan anggaran 100% Free (\$0 Cost),
 | 1 | Login Google | Autentikasi melalui Firebase Authentication (Google Auth). |
 | 2   | Dashboard Katalog            | Katalog visual laporan barang hilang dan ditemukan terkini, dengan halaman detail laporan.                                                                      |
 | 3   | Form Laporan                 | Formulir laporan barang hilang/ditemukan: nama, kategori, ciri khusus, foto, lokasi, dan imbalan (reward).                                                      |
-| 4   | Pencarian & Filter           | Pencarian kata kunci dan filter kategori.                                                                                                                       |
-| 5   | Peta Radius OpenStreetMap    | Peta interaktif (flutter_map dan geolocator) dengan pin laporan dan penelusuran radius terdekat ("Lost Around Me").                                             |
-| 6   | Klaim & Status Laporan       | Klaim dengan pertanyaan rahasia (maks. 3 percobaan) untuk Found; kontak langsung (Hubungi Pelapor) untuk Lost; status Open/Resolved; unggah bukti serah terima. |
-| 7   | In-App Chat Privat Sederhana | Obrolan real-time privat antar pengguna setelah klaim disetujui (Cloud Firestore, Spark Plan \$0).                                                              |
-| 8   | Notifikasi                   | Notifikasi lokal ketika ada barang temuan yang cocok atau klaim masuk (flutter_local_notifications, tanpa FCM).                                                 |
-| 9   | Profil Dasar                 | Edit nama/foto profil dan logout.                                                                                                                               |
-
-**Fitur tambahan yang sudah diintegrasikan ke MVP:** layar Filter & Pencarian (slider radius), layar Semua Laporan, layar Laporan Saya, TopBanner (alert di atas), MapPreview di detail, tombol "Hubungi Pelapor" untuk item Hilang, dan animasi transisi yang dipoles.
+| 4   | Pencarian & Filter           | Pencarian kata kunci dan filter kategori/status.                                                                                                                |
+| 5   | Filter & Pencarian (Slider)  | Layar filter lengkap: lokasi, kata kunci, kategori, status, radius slider 1-10 km, urutkan (Terbaru/Terdekat/Imbalan), Reset/Terapkan.                         |
+| 6   | Peta Radius OpenStreetMap    | Peta interaktif (flutter_map dan geolocator) dengan pin bernomor, radius slider, dan daftar laporan terdekat ("Lost Around Me").                                |
+| 7   | Klaim & Status Laporan       | Klaim dengan pertanyaan rahasia (maks. 3 percobaan) untuk Found; kontak langsung (Hubungi Pelapor) untuk Lost; status Open/Resolved; unggah bukti serah terima. |
+| 8   | In-App Chat Privat Sederhana | Obrolan real-time privat antar pengguna setelah klaim disetujui (Cloud Firestore, Spark Plan \$0); share lokasi & foto.                                         |
+| 9   | Notifikasi                   | Notifikasi lokal ketika ada barang temuan yang cocok atau klaim masuk (flutter_local_notifications, tanpa FCM).                                                 |
+| 10  | Profil Dasar                 | Edit nama/foto profil, statistik (Laporan/Selesai/Klaim), Laporan Saya, pengaturan, dan logout.                                                                  |
+| 11  | Semua Laporan                | Layar daftar semua laporan dengan search dan filter (Semua/Hilang/Ditemukan).                                                                                   |
+| 12  | Laporan Saya                 | Layar daftar laporan milik pengguna (tab Semua/Hilang/Ditemukan).                                                                                               |
 
 **B. Fitur yang Ditunda (Pengembangan Lanjutan)**
 
@@ -192,13 +193,13 @@ Proyek ini digunakan bersama pada mata kuliah Desain UI/UX. Data dan layar yang 
 
 **Ide Proyek:** FoundIt adalah platform mobile berbasis komunitas untuk membantu masyarakat melaporkan, mencari, dan menemukan kembali barang hilang secara terstruktur, cepat, dan aman.
 
-**Target Pengguna:** Utama: masyarakat umum produktif (17ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“45+ tahun) seperti mahasiswa, komuter, pekerja kantoran, dan pengunjung fasilitas umum. Sekunder: pengelola fasilitas publik (staf keamanan mall/stasiun, kafe, event organizer).
+**Target Pengguna:** Utama: masyarakat umum produktif (17-45+ tahun) seperti mahasiswa, komuter, pekerja kantoran, dan pengunjung fasilitas umum. Sekunder: pengelola fasilitas publik (staf keamanan mall/stasiun, kafe, event organizer).
 
 **Problem Statement:** Informasi barang hilang tersebar di grup chat/sosmed, tidak ada pencarian terpusat berbasis lokasi/kategori, penemu bingung menghubungi pemilik sah, dan klaim palsu marak akibat ketiadaan verifikasi kepemilikan.
 
 **Solusi & Kebaruan:** Platform terpadu dengan penelusuran sekitar lokasi berbasis OpenStreetMap, verifikasi kepemilikan privat (maks. 3 percobaan), dan In-App Chat privat berbasis Firebase. Smart Match, penanganan barang sensitif, dan gamifikasi poin menjadi pengembangan lanjutan.
 
-**Fitur UTS (9 fitur):** Login Google, Dashboard katalog, Form laporan (+ foto, lokasi, imbalan), Pencarian dan filter kategori, Peta radius OpenStreetMap, Klaim (maks. 3x) dan status Open/Resolved dengan bukti serah terima, In-App Chat privat sederhana, Notifikasi, serta Profil dasar.
+**Fitur UTS (12 fitur):** Login Google, Dashboard katalog, Form laporan (+ foto, lokasi, imbalan), Pencarian dan filter, Filter & Pencarian (slider radius), Peta radius OpenStreetMap, Klaim (maks. 3x) dan status Open/Resolved dengan bukti serah terima, In-App Chat privat sederhana (+ share lokasi & foto), Notifikasi, Profil dasar (+ statistik & Laporan Saya), Semua Laporan, dan Laporan Saya.
 
 **Desain UI/UX:** Modern, clean, dan minimalis; dibangun dengan Flutter. Prototype tersedia di Figma.
 

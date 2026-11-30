@@ -8,7 +8,6 @@ Indeks dokumen proyek FoundIt.
 | `FIRESTORE_SCHEMA.md` | Skema koleksi Firestore (users, items, claims, chats, messages). |
 | `FIREBASE_SETUP.md` | Checklist setup Firebase & Cloudinary + rules production. |
 | `BLACKBOX_TESTING.md` | Tabel pengujian Blackbox per fitur. |
-| `SlicingUi.md` | Referensi slicing UI dari Figma (Profile, Pencarian & Filter, Peta). |
 | `UTS TIF Ganjil 2026-2027 TIF RP 24B CID.md` | Ketentuan UTS (format laporan, blackbox, deliverable). |
 | `TEMA-DESIGN.md` | Catatan tema & design system. |
 | `screenshots/` | Bukti screenshot pengujian. |
@@ -20,7 +19,6 @@ Indeks dokumen proyek FoundIt.
 ```
 lib/
   main.dart, firebase_options.dart
-  core/            (theme, utils)   # saat ini: theme/, utils/
   data/            (dummy_reports, firestore_collections)
   models/          (item_report: ItemReport, AppUser, Claim, ChatMessage)
   providers/       (AuthProvider, ItemProvider)
@@ -34,5 +32,7 @@ lib/
     profile/       (profile_screen)
     notifications/ (notifications_screen)
   services/        (chat, claim, image_upload, reverse_geocoding, notifications/)
+  theme/           (app_colors, app_spacing, app_shadows, app_text_styles, app_theme)
+  utils/           (app_router, app_transitions)
   widgets/         (app_bottom_nav, map_preview, report_card, state_views, status_badge, top_banner)
 ```
