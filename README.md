@@ -12,7 +12,7 @@ FoundIt membantu masyarakat menemukan kembali barang yang hilang secara aman, ce
 
 ## Fitur
 
-### MVP UTS (12 fitur)
+### MVP UTS (11 fitur)
 
 | No | Fitur | Deskripsi |
 | :-- | :---- | :-------- |
@@ -26,8 +26,8 @@ FoundIt membantu masyarakat menemukan kembali barang yang hilang secara aman, ce
 | 8 | In-App Chat | Obrolan real-time privat (Firestore) setelah klaim disetujui; share lokasi & foto |
 | 9 | Notifikasi Lokal | Notifikasi barang temuan cocok / klaim masuk (flutter_local_notifications) |
 | 10 | Profil Dasar | Edit nama/foto, statistik (Laporan/Selesai/Klaim), Laporan Saya, pengaturan, logout |
-| 11 | Semua Laporan | Layar daftar semua laporan dengan search & filter |
-| 12 | Laporan Saya | Layar daftar laporan milik pengguna (tab Semua/Hilang/Ditemukan) |
+| 11 | Laporan Saya & Semua Laporan | Daftar laporan milik pengguna dan seluruh laporan dengan pencarian serta filter status. |
+
 
 ### UI tambahan (diintegrasikan ke MVP)
 
